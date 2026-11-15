@@ -2,13 +2,17 @@
 // One character glyph at the surrounding font size. Composite characters (an object with eyes)
 // draw the overlay on top of the base glyph; offsets are in em, so any size works.
 import { computed } from 'vue'
-import { characterParts } from '../../shared/avatars'
+import { characterFit, characterParts } from '../../shared/avatars'
 
 const props = defineProps<{ character: string }>()
 
 const parts = computed(() => characterParts(props.character))
-// Scaling the whole glyph keeps the eyes where they were tuned relative to the base.
-const glyphStyle = computed(() => (parts.value.scale === 1 ? {} : { transform: `scale(${parts.value.scale})` }))
+// Moving and scaling the whole glyph keeps the eyes where they were tuned relative to the base.
+const glyphStyle = computed(() => {
+  const f = characterFit(props.character)
+  if (f.x === 0 && f.y === 0 && f.s === 1) return {}
+  return { transform: `translate(${f.x}em, ${f.y}em) scale(${f.s})` }
+})
 const overlayStyle = computed(() => {
   const o = parts.value.overlay
   if (!o) return {}

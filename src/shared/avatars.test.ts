@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHARACTERS, characterParts, COLORS, COMPOSITES, DEFAULT_AVATAR, DEFAULT_PLACEMENT, decodeAvatar, encodeAvatar, HATS, hatPlacement, normalizeAvatar, randomAvatar, spinDelays } from './avatars'
+import { CHARACTER_FIT, characterFit, CHARACTERS, characterParts, COLORS, COMPOSITES, DEFAULT_AVATAR, DEFAULT_PLACEMENT, decodeAvatar, encodeAvatar, HATS, hatPlacement, normalizeAvatar, randomAvatar, spinDelays } from './avatars'
 
 describe('avatars', () => {
   it('normalises unknown parts to defaults and keeps valid ones', () => {
@@ -32,19 +32,31 @@ describe('avatars', () => {
     expect(composites).toEqual(['🌍👀', '🎄👀'])
     for (const id of Object.keys(COMPOSITES)) {
       expect(CHARACTERS).toContain(id)
-      const { base, scale, overlay } = COMPOSITES[id]!
+      const { base, overlay } = COMPOSITES[id]!
       expect(base + overlay.glyph).toBe(id)
-      expect(scale ?? 1).toBeGreaterThanOrEqual(0.5)
-      expect(scale ?? 1).toBeLessThanOrEqual(1.6)
       expect(Math.abs(overlay.x)).toBeLessThanOrEqual(0.3)
       expect(Math.abs(overlay.y)).toBeLessThanOrEqual(0.3)
       expect(overlay.s).toBeGreaterThanOrEqual(0.2)
       expect(overlay.s).toBeLessThanOrEqual(1)
       expect(Number.isFinite(overlay.r)).toBe(true)
     }
-    expect(characterParts('🎄👀')).toEqual({ base: '🎄', scale: 1.25, overlay: COMPOSITES['🎄👀']!.overlay })
-    expect(characterParts('🌍👀').scale).toBe(1)
-    expect(characterParts('🦊')).toEqual({ base: '🦊', scale: 1, overlay: null })
+    expect(characterParts('🎄👀')).toEqual({ base: '🎄', overlay: COMPOSITES['🎄👀']!.overlay })
+    expect(characterParts('🦊')).toEqual({ base: '🦊', overlay: null })
+  })
+
+  it('gives every character a sane size and offset', () => {
+    for (const id of Object.keys(CHARACTER_FIT)) expect(CHARACTERS).toContain(id)
+    for (const c of CHARACTERS) {
+      const f = characterFit(c)
+      expect(Math.abs(f.x)).toBeLessThanOrEqual(0.3)
+      expect(Math.abs(f.y)).toBeLessThanOrEqual(0.3)
+      expect(f.s).toBeGreaterThanOrEqual(0.5)
+      expect(f.s).toBeLessThanOrEqual(1.6)
+    }
+    // The monkey is drawn bigger with or without a hat; untuned characters stay as they are.
+    expect(characterFit('🐵').s).toBeGreaterThan(1)
+    expect(characterFit('🦊')).toEqual({ x: 0, y: 0, s: 1 })
+    expect(characterFit('💣')).toEqual({ x: 0, y: 0, s: 1 })
   })
 
   it('accepts composite characters and drops the retired plain globe', () => {

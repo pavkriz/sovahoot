@@ -70,8 +70,6 @@ export function decodeAvatar(raw: string | null | undefined): Avatar {
 // glyphs joined, so validation, the protocol and storage treat it like any other character.
 // Overlay units are fractions of the base glyph size (positive y = lower), rotation in degrees,
 // scale relative to the base glyph. Tuned visually on the /avatars sheet like the hats.
-// The optional `scale` enlarges the whole character (base and eyes together, so eye placement
-// stays valid); hats are positioned against the avatar circle, so HAT_FIT may need a nudge after.
 
 export interface Overlay {
   glyph: string
@@ -83,22 +81,40 @@ export interface Overlay {
 
 export interface Composite {
   base: string
-  /** Size of the whole character relative to a normal one (default 1). */
-  scale?: number
   overlay: Overlay
 }
 
 export const COMPOSITES: Record<string, Composite> = {
   '🌍👀': { base: '🌍', overlay: { glyph: '👀', x: 0, y: -0.05, r: 0, s: 0.55 } }, // zeměkoule s očima
-  '🎄👀': { base: '🎄', scale: 1.25, overlay: { glyph: '👀', x: 0, y: 0.0, r: 0, s: 0.35 } }, // vánoční stromek s očima
+  '🎄👀': { base: '🎄', overlay: { glyph: '👀', x: 0, y: 0.0, r: 0, s: 0.35 } }, // vánoční stromek s očima
 }
 
 /** Splits a character into the glyph drawn underneath and the optional overlay on top. */
-export function characterParts(character: string): { base: string; scale: number; overlay: Overlay | null } {
+export function characterParts(character: string): { base: string; overlay: Overlay | null } {
   const composite = COMPOSITES[character]
-  return composite
-    ? { base: composite.base, scale: composite.scale ?? 1, overlay: composite.overlay }
-    : { base: character, scale: 1, overlay: null }
+  return composite ? { base: composite.base, overlay: composite.overlay } : { base: character, overlay: null }
+}
+
+// ---- character size and offset -------------------------------------------------------------
+// Shifts and resizes the whole character (base glyph and eyes together) in every avatar, with or
+// without a hat, and in the picker. Units: x, y as fractions of the character glyph size
+// (positive y = lower), s as a multiplier. Hats are placed against the avatar circle, not the
+// character, so after changing a character here its HAT_FIT may need a nudge too.
+
+export interface CharacterTweak {
+  x?: number
+  y?: number
+  s?: number
+}
+
+export const CHARACTER_FIT: Record<string, CharacterTweak> = {
+  '🐵': { s: 1.15 }, // opice
+  '🎄👀': { s: 1.25 }, // vánoční stromek s očima
+}
+
+export function characterFit(character: string): { x: number; y: number; s: number } {
+  const f = CHARACTER_FIT[character]
+  return { x: f?.x ?? 0, y: f?.y ?? 0, s: f?.s ?? 1 }
 }
 
 // ---- hat placement -------------------------------------------------------------------------
