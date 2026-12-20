@@ -106,7 +106,7 @@ const maxCount = computed(() => Math.max(1, ...(snap.value?.answerCounts ?? [0])
           <p style="opacity: 0.8; margin: 0">PIN hry</p>
           <p class="big" data-testid="lobby-pin">{{ game.pin }}</p>
         </div>
-        <QrCode :size="220" />
+        <QrCode size="min(440px, 40vw, 50vh)" />
       </div>
       <p data-testid="player-count">Hráčů: {{ snap.players.length }}</p>
       <div class="chips" style="max-width: 900px">

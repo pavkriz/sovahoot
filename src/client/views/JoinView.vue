@@ -77,7 +77,7 @@ async function submit() {
       <router-link to="/history">Historie výsledků</router-link>
     </p>
     <div class="qr-hint">
-      <QrCode :size="140" />
+      <QrCode size="min(440px, 40vw, 50vh)" />
       <p>Naskenuj a hraj</p>
     </div>
   </main>

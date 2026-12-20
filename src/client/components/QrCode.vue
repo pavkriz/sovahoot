@@ -3,7 +3,9 @@
 import { computed, ref, watchEffect } from 'vue'
 import { qrSvg } from '../qr'
 
-const props = withDefaults(defineProps<{ url?: string; size?: number }>(), { size: 200 })
+// size: pixels, or any CSS length such as min(440px, 40vw) so it shrinks to fit the screen.
+const props = withDefaults(defineProps<{ url?: string; size?: number | string }>(), { size: 200 })
+const side = computed(() => (typeof props.size === 'number' ? `${props.size}px` : props.size))
 
 const target = computed(() => props.url ?? `${location.origin}/`)
 const svg = ref('')
@@ -19,7 +21,7 @@ watchEffect(async () => {
     class="qr"
     data-testid="qr-code"
     :data-url="target"
-    :style="{ width: `${size}px`, height: `${size}px` }"
+    :style="{ width: side, height: side }"
     role="img"
     :aria-label="`QR kód: ${target}`"
     v-html="svg"
