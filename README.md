@@ -45,7 +45,7 @@ npm run dev                      # http://localhost:5173 – aplikuje lokální 
 ```
 
 Pak otevři `/host`, přihlas se heslem, vyber hru a v dalších oknech (nebo na mobilech v síti, `npm run dev -- --host`)
-otevři `/`, zadej PIN a přezdívku. Testy (integrační i e2e) používají první hru z `games.ts`, žádná testovací hra
+otevři `/`, zadej PIN a jméno. Testy (integrační i e2e) používají první hru z `games.ts`, žádná testovací hra
 v datech není.
 
 Užitečné:

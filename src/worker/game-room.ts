@@ -287,9 +287,9 @@ function json(body: unknown, status = 200): Response {
 export function errorText(code: ErrorCode): string {
   switch (code) {
     case 'nickname_taken':
-      return 'Tuhle přezdívku už někdo používá. Zvol si jinou.'
+      return 'Tohle jméno už někdo používá. Zvol si jiné.'
     case 'invalid_nickname':
-      return 'Přezdívka musí mít 1 až 20 znaků.'
+      return 'Jméno musí mít 1 až 20 znaků.'
     case 'game_over':
       return 'Tahle hra už skončila. Počkej, až moderátor spustí novou, a zkus to znovu.'
     case 'not_allowed':

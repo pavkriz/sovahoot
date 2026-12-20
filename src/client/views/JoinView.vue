@@ -15,8 +15,8 @@ const avatar = ref(existing?.avatar ?? randomAvatar())
 const localError = ref('')
 
 const errorTexts: Record<string, string> = {
-  nickname_taken: 'Tuhle přezdívku už někdo ve hře používá. Zvol si jinou.',
-  invalid_nickname: 'Přezdívka musí mít 1 až 20 znaků.',
+  nickname_taken: 'Tohle jméno už někdo ve hře používá. Zvol si jiné.',
+  invalid_nickname: 'Jméno musí mít 1 až 20 znaků.',
   not_allowed: 'Hru s tímto PINem se nepodařilo najít.',
   game_over: 'Tahle hra už skončila. Počkej, až moderátor spustí novou, a zkus to znovu.',
   unknown_pin: 'Hra s tímto PINem neexistuje.',
@@ -32,7 +32,7 @@ async function submit() {
     return
   }
   if (n.length === 0 || n.length > 20) {
-    localError.value = 'Přezdívka musí mít 1 až 20 znaků.'
+    localError.value = 'Jméno musí mít 1 až 20 znaků.'
     return
   }
   // A rejected nickname means the old identity must not be reused.
@@ -63,9 +63,9 @@ async function submit() {
         v-model="nickname"
         data-testid="nickname-input"
         maxlength="20"
-        placeholder="Přezdívka"
+        placeholder="Jméno"
         autocomplete="off"
-        aria-label="Přezdívka"
+        aria-label="Jméno"
       />
       <AvatarPicker v-model="avatar" />
       <p v-if="error" class="error" data-testid="join-error">{{ error }}</p>
