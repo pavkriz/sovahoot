@@ -24,6 +24,9 @@ async function openHost(browser: Browser): Promise<Page> {
     await page.getByTestId('reset-button').click()
   }
   await expect(page.getByTestId('lobby-pin')).toHaveText(PIN)
+  // QR code for the home page, drawn as SVG.
+  await expect(page.getByTestId('qr-code').locator('svg')).toBeVisible()
+  await expect(page.getByTestId('qr-code')).toHaveAttribute('data-url', /^http:\/\/localhost:\d+\/$/)
   await expect(page.getByTestId('player-count')).toHaveText('Hráčů: 0')
   return page
 }

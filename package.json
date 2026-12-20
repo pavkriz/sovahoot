@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "hono": "^4.13.17",
+    "qrcode": "^1.5.4",
     "vue": "^3.5.45",
     "vue-router": "^4.6.4"
   },
@@ -26,6 +27,7 @@
     "@cloudflare/vitest-plugin": "^1.6.0",
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.0.10",
     "jsdom": "^31.0.0",
     "typescript": "^5.9.3",

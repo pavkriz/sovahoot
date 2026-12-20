@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { randomAvatar } from '../../shared/avatars'
 import AvatarPicker from '../components/AvatarPicker.vue'
+import QrCode from '../components/QrCode.vue'
 import { forgetPlayer, loadPlayer, savePlayer } from '../session'
 
 const route = useRoute()
@@ -75,5 +76,28 @@ async function submit() {
       <router-link to="/host">Jsem moderátor</router-link>
       <router-link to="/history">Historie výsledků</router-link>
     </p>
+    <div class="qr-hint">
+      <QrCode :size="140" />
+      <p>Naskenuj a hraj</p>
+    </div>
   </main>
 </template>
+
+<style scoped>
+.qr-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+.qr-hint p {
+  margin: 0.5rem 0 0;
+  opacity: 0.85;
+}
+/* On a phone the player is already here and has nothing to scan it with. */
+@media (max-width: 600px) {
+  .qr-hint {
+    display: none;
+  }
+}
+</style>

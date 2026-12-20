@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import type { GameSummary, HostSnapshot } from '../../shared/types'
 import { useGameSocket } from '../composables/useGameSocket'
 import AnswerButton from './AnswerButton.vue'
+import QrCode from './QrCode.vue'
 import AvatarView from './Avatar.vue'
 import ConnectionStatus from './ConnectionStatus.vue'
 import Countdown from './Countdown.vue'
@@ -99,9 +100,14 @@ const maxCount = computed(() => Math.max(1, ...(snap.value?.answerCounts ?? [0])
 
     <!-- Lobby -->
     <section v-else-if="snap.phase === 'lobby'" class="screen center" style="min-height: 0; flex: 1; padding: 0">
-      <p style="opacity: 0.9; font-size: clamp(1.4rem, 4vw, 2.4rem)">Připoj se na <strong>{{ joinUrl }}</strong></p>
-      <p style="opacity: 0.8; margin: 0">PIN hry</p>
-      <p class="big" data-testid="lobby-pin">{{ game.pin }}</p>
+      <div class="join-info">
+        <div>
+          <p style="opacity: 0.9; font-size: clamp(1.4rem, 4vw, 2.4rem)">Připoj se na <strong>{{ joinUrl }}</strong></p>
+          <p style="opacity: 0.8; margin: 0">PIN hry</p>
+          <p class="big" data-testid="lobby-pin">{{ game.pin }}</p>
+        </div>
+        <QrCode :size="220" />
+      </div>
       <p data-testid="player-count">Hráčů: {{ snap.players.length }}</p>
       <div class="chips" style="max-width: 900px">
         <span
@@ -184,6 +190,13 @@ const maxCount = computed(() => Math.max(1, ...(snap.value?.answerCounts ?? [0])
 </template>
 
 <style scoped>
+.join-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 3rem;
+}
 .bars {
   display: flex;
   justify-content: center;
